@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CampusMatch recommendations</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#eff3f8;color:#183047}header{background:#123451;color:white;padding:28px 5vw}h1{margin:0;font-size:34px}header p{color:#c6dfec;max-width:850px;line-height:1.6}.notice{padding:16px 5vw;background:#fff0ca;line-height:1.6;font-size:14px}main{max-width:1200px;padding:24px;margin:auto}section,article{background:white;border:1px solid #d3dfeb;border-radius:12px;padding:22px;margin-bottom:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.controls{display:flex;gap:18px;flex-wrap:wrap}label{display:block;font-size:14px;margin:10px 0}input,select,button{font:inherit;border-radius:6px;padding:8px;border:1px solid #b9c9d8}input[type=number]{width:110px}button{background:#164f75;color:white;cursor:pointer;margin:5px}.secondary{background:#607b90}button:disabled{opacity:.45;cursor:default}.small{font-size:13px;line-height:1.7;color:#567086}.stat{font-size:24px;font-weight:700}.highlight{background:#e6f5ee;padding:12px;border-radius:8px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}dd{margin:0;font-weight:600}dt{font-size:14px;color:#567086}a{color:#1462a4}@media(max-width:650px){.grid,.cards{grid-template-columns:1fr}main{padding:14px}}
+</style><header><h1>CampusMatch</h1><p>Tell us how you want to live. Quick setup first; the detailed sections are optional.</p></header><main><p>Preferences are processed by the local Python server on your computer. They are not saved or sent to an external service. Starting values are editable examples.</p><section id="setup"><h2>Your housing preferences</h2><p class="small">Starting values are examples. Each distinct context keeps its own learning history on this browser.</p>
+<label>Anonymous participant code <input id="participant" type="text" maxlength="64"><span class="small"> Use a new code for each person; no name or NetID is needed.</span></label><div class="controls"><label>Budget per person <input id="budget" type="number" min="300" max="4000" value="1000"></label><label>Reserve for unquoted costs <input id="reserve" type="number" min="0" value="0"></label><label>Preferred bedrooms <select id="bedrooms"><option value="0">Studio</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label><label>Destination <select id="destination"><option value="engineering">Engineering Quad</option><option value="main">Main Quad</option><option value="south">South campus</option></select></label><label>Preferred walk, minutes <input id="walk" type="number" min="3" value="15"></label><label>Living arrangement <select id="arrangement"><option value="any">Flexible</option><option value="alone">Studio / one bedroom</option><option value="shared">Sharing, 2+ bedrooms</option></select></label></div>
+<div class="controls"><label><input id="hard_budget" type="checkbox"> Hard planned-cost budget</label><label><input id="laundry" type="checkbox"> Confirmed in-unit laundry required</label><label><input id="parking" type="checkbox"> Confirmed parking required</label><label><input id="pets" type="checkbox"> Confirmed pets allowed required</label></div>
+<details><summary>Optional starting importance ratings</summary><div class="controls" id="priorities"></div><p class="small">These are starting assumptions. Your choices can change learned tradeoffs. Lease length is an unverified fixed 12-month scenario.</p></details>
+<p class="small">Optional questions are blank until you answer. Estimates assume one resident per bedroom. Lifestyle answers help build your verification checklist; quiet, maintenance, internet and access are not verified in this inventory.</p>
+<details class="survey-group"><summary>Practical needs</summary><div class="controls">
+<label><input id="survey_has_car" type="checkbox"> Will you have a car?</label>
+<label><input id="survey_has_pet" type="checkbox"> Will a pet live with you?</label>
+<label>Absolute maximum monthly cost per person, including your reserve ($)<br><input id="survey_absolute_max_cost" type="number" min="300" max="10000" step="0.1"></label>
+<label>Maximum approximate walking time (minutes)<br><input id="survey_max_walk_minutes" type="number" min="1" max="120" step="0.1"></label>
+<label><input id="survey_exact_bedrooms" type="checkbox"> Require exactly the selected bedroom count</label>
+<label><input id="survey_require_furnished" type="checkbox"> Require confirmed furnished housing</label>
+<label><input id="survey_require_gym" type="checkbox"> Require confirmed gym access</label>
+</div></details>
+<details class="survey-group"><summary>Sharing and home life</summary><div class="controls">
+<label>Maximum preferred roommates (one assumed resident per bedroom)<br><input id="survey_max_roommates" type="number" min="0" max="4" step="1"></label>
+<label><input id="survey_hard_roommate_limit" type="checkbox"> Make the roommate limit a hard requirement</label>
+<label>Most people you would prefer to share one bathroom<br><input id="survey_max_people_per_bathroom" type="number" min="1" max="5" step="0.1"></label>
+<label>Minimum bathrooms per assumed resident (hard requirement)<br><input id="survey_min_bathroom_ratio" type="number" min="0.2" max="2" step="0.1"></label>
+<label>Preferred minimum whole-unit square feet divided by residents<br><input id="survey_preferred_area_per_person" type="number" min="100" max="2000" step="0.1"></label>
+<label><input id="survey_hard_area_minimum" type="checkbox"> Require that minimum space, confirmed by the source</label>
+<label>Days per week you expect to study or work at home<br><input id="survey_home_days" type="number" min="0" max="7" step="1"></label>
+<label>Furniture preference<br><select id="survey_furnishing_preference"><option value="">No answer</option><option value="either">Either</option><option value="furnished">Prefer furnished</option><option value="unfurnished">Prefer unfurnished / I have furniture</option></select></label>
+</div></details>
+<details class="survey-group"><summary>Daily travel</summary><div class="controls">
+<label>Days per week you expect to walk to the main selected destination<br><input id="survey_walk_days" type="number" min="0" max="7" step="1"></label>
+<label>Second regular campus destination<br><select id="survey_secondary_target"><option value="">No second destination</option><option value="engineering">Engineering Quad</option><option value="main">Main Quad</option><option value="south">South campus</option></select></label>
+<label>Days per week you expect to walk to the second destination<br><input id="survey_secondary_walk_days" type="number" min="0" max="7" step="1"></label>
+<label>Usual transport mode<br><select id="survey_transport_mode"><option value="">No answer</option><option value="walk">Walking</option><option value="bike">Bicycle</option><option value="bus">Bus</option><option value="car">Car</option><option value="mixed">Mixed</option></select></label>
+</div></details>
+<details class="survey-group"><summary>Additional tradeoffs</summary><div class="controls">
+<label>Parking importance (0 = unimportant, 5 = very important)<br><input id="survey_priority_parking" type="number" min="0" max="5" step="1"></label>
+<label>Pet compatibility importance (0–5)<br><input id="survey_priority_pets" type="number" min="0" max="5" step="1"></label>
+<label>Predictable prices and clearly quoted fees importance (0–5)<br><input id="survey_priority_price_certainty" type="number" min="0" max="5" step="1"></label>
+</div></details>
+<details class="survey-group"><summary>Lifestyle and verification</summary><div class="controls">
+<label>Quiet surroundings importance (0–5)<br><input id="survey_quiet_importance" type="number" min="0" max="5" step="1"></label>
+<label>Usual sleep schedule<br><select id="survey_sleep_schedule"><option value="">No answer</option><option value="early">Early sleeper / early riser</option><option value="late">Late sleeper</option><option value="variable">Varies</option></select></label>
+<label>Comfortable frequency of roommate guests<br><select id="survey_guest_frequency"><option value="">No answer</option><option value="rare">Rarely</option><option value="weekly">A few times a week</option><option value="frequent">Frequently</option><option value="flexible">Flexible</option></select></label>
+<label>Preferred shared-space cleanliness<br><select id="survey_cleanliness"><option value="">No answer</option><option value="relaxed">Relaxed</option><option value="moderate">Moderately tidy</option><option value="strict">Very tidy</option></select></label>
+<label>Preferred smoking environment<br><select id="survey_smoking_environment"><option value="">No answer</option><option value="smoke_free">Smoke-free home</option><option value="flexible">Flexible</option></select></label>
+<label>Natural light importance (0–5)<br><input id="survey_natural_light_importance" type="number" min="0" max="5" step="1"></label>
+<label>Reliable internet importance (0–5)<br><input id="survey_internet_importance" type="number" min="0" max="5" step="1"></label>
+<label>Responsive maintenance importance (0–5)<br><input id="survey_maintenance_importance" type="number" min="0" max="5" step="1"></label>
+<label>Access needs to verify<br><select id="survey_accessibility"><option value="">No answer</option><option value="none">No particular requirement</option><option value="avoid_stairs">Avoid stairs</option><option value="step_free">Step-free access / elevator needed</option></select></label>
+<label>Preferred lease length in months (verify availability)<br><input id="survey_preferred_lease_months" type="number" min="1" max="24" step="1"></label>
+<label>Preferred move-in month<br><input id="survey_move_in_month" type="month"></label>
+<label>Anything else that matters? (optional; avoid identifying details)<br><textarea id="survey_other_preferences" maxlength="500" rows="2"></textarea></label>
+</div></details>
+<label>Import a saved preference survey <input id="survey_import" type="file" accept=".json,application/json" onchange="importSurveyFile(this)"></label>
+<button id="start" onclick="getRecommendations()">Get apartment recommendations</button><p id="setup_status" class="small"></p></section><section><h2>What happens next?</h2><p>Set preferences here or import a saved survey profile. The trained pairwise model ranks offers that satisfy your source-verifiable requirements. Lifestyle answers without matching property evidence become questions to verify with managers or potential roommates.</p></section><section id="results" hidden><h2>Your recommended apartments</h2><p class="small">Source snapshots and known-cost scenarios; verify availability and full charges. Quiet, internet, maintenance and access are not verified matches.</p><div id="offers"></div></section></main><script>const DATA={"survey_schema": {"version": "campusmatch-preferences-v2", "fields": [{"key": "has_car", "label": "Will you have a car?", "group": "Practical needs", "kind": "checkbox", "use": "model"}, {"key": "has_pet", "label": "Will a pet live with you?", "group": "Practical needs", "kind": "checkbox", "use": "model"}, {"key": "absolute_max_cost", "label": "Absolute maximum monthly cost per person, including your reserve ($)", "group": "Practical needs", "kind": "number", "use": "filter", "min": 300, "max": 10000}, {"key": "max_walk_minutes", "label": "Maximum approximate walking time (minutes)", "group": "Practical needs", "kind": "number", "use": "filter", "min": 1, "max": 120}, {"key": "exact_bedrooms", "label": "Require exactly the selected bedroom count", "group": "Practical needs", "kind": "checkbox", "use": "filter"}, {"key": "require_furnished", "label": "Require confirmed furnished housing", "group": "Practical needs", "kind": "checkbox", "use": "filter"}, {"key": "require_gym", "label": "Require confirmed gym access", "group": "Practical needs", "kind": "checkbox", "use": "filter"}, {"key": "max_roommates", "label": "Maximum preferred roommates (one assumed resident per bedroom)", "group": "Sharing and home life", "kind": "number", "use": "model", "min": 0, "max": 4, "integer": true}, {"key": "hard_roommate_limit", "label": "Make the roommate limit a hard requirement", "group": "Sharing and home life", "kind": "checkbox", "use": "filter"}, {"key": "max_people_per_bathroom", "label": "Most people you would prefer to share one bathroom", "group": "Sharing and home life", "kind": "number", "use": "model", "min": 1, "max": 5}, {"key": "min_bathroom_ratio", "label": "Minimum bathrooms per assumed resident (hard requirement)", "group": "Sharing and home life", "kind": "number", "use": "filter", "min": 0.2, "max": 2}, {"key": "preferred_area_per_person", "label": "Preferred minimum whole-unit square feet divided by residents", "group": "Sharing and home life", "kind": "number", "use": "model", "min": 100, "max": 2000}, {"key": "hard_area_minimum", "label": "Require that minimum space, confirmed by the source", "group": "Sharing and home life", "kind": "checkbox", "use": "filter"}, {"key": "home_days", "label": "Days per week you expect to study or work at home", "group": "Sharing and home life", "kind": "number", "use": "model", "min": 0, "max": 7, "integer": true}, {"key": "furnishing_preference", "label": "Furniture preference", "group": "Sharing and home life", "kind": "select", "use": "model", "options": [["", "No answer"], ["either", "Either"], ["furnished", "Prefer furnished"], ["unfurnished", "Prefer unfurnished / I have furniture"]]}, {"key": "walk_days", "label": "Days per week you expect to walk to the main selected destination", "group": "Daily travel", "kind": "number", "use": "model", "min": 0, "max": 7, "integer": true}, {"key": "secondary_target", "label": "Second regular campus destination", "group": "Daily travel", "kind": "select", "use": "model", "options": [["", "No second destination"], ["engineering", "Engineering Quad"], ["main", "Main Quad"], ["south", "South campus"]]}, {"key": "secondary_walk_days", "label": "Days per week you expect to walk to the second destination", "group": "Daily travel", "kind": "number", "use": "model", "min": 0, "max": 7, "integer": true}, {"key": "transport_mode", "label": "Usual transport mode", "group": "Daily travel", "kind": "select", "use": "context", "options": [["", "No answer"], ["walk", "Walking"], ["bike", "Bicycle"], ["bus", "Bus"], ["car", "Car"], ["mixed", "Mixed"]]}, {"key": "priority_parking", "label": "Parking importance (0 = unimportant, 5 = very important)", "group": "Additional tradeoffs", "kind": "number", "use": "model", "min": 0, "max": 5, "integer": true}, {"key": "priority_pets", "label": "Pet compatibility importance (0\u20135)", "group": "Additional tradeoffs", "kind": "number", "use": "model", "min": 0, "max": 5, "integer": true}, {"key": "priority_price_certainty", "label": "Predictable prices and clearly quoted fees importance (0\u20135)", "group": "Additional tradeoffs", "kind": "number", "use": "model", "min": 0, "max": 5, "integer": true}, {"key": "quiet_importance", "label": "Quiet surroundings importance (0\u20135)", "group": "Lifestyle and verification", "kind": "number", "use": "context", "min": 0, "max": 5, "integer": true}, {"key": "sleep_schedule", "label": "Usual sleep schedule", "group": "Lifestyle and verification", "kind": "select", "use": "context", "options": [["", "No answer"], ["early", "Early sleeper / early riser"], ["late", "Late sleeper"], ["variable", "Varies"]]}, {"key": "guest_frequency", "label": "Comfortable frequency of roommate guests", "group": "Lifestyle and verification", "kind": "select", "use": "context", "options": [["", "No answer"], ["rare", "Rarely"], ["weekly", "A few times a week"], ["frequent", "Frequently"], ["flexible", "Flexible"]]}, {"key": "cleanliness", "label": "Preferred shared-space cleanliness", "group": "Lifestyle and verification", "kind": "select", "use": "context", "options": [["", "No answer"], ["relaxed", "Relaxed"], ["moderate", "Moderately tidy"], ["strict", "Very tidy"]]}, {"key": "smoking_environment", "label": "Preferred smoking environment", "group": "Lifestyle and verification", "kind": "select", "use": "context", "options": [["", "No answer"], ["smoke_free", "Smoke-free home"], ["flexible", "Flexible"]]}, {"key": "natural_light_importance", "label": "Natural light importance (0\u20135)", "group": "Lifestyle and verification", "kind": "number", "use": "context", "min": 0, "max": 5, "integer": true}, {"key": "internet_importance", "label": "Reliable internet importance (0\u20135)", "group": "Lifestyle and verification", "kind": "number", "use": "context", "min": 0, "max": 5, "integer": true}, {"key": "maintenance_importance", "label": "Responsive maintenance importance (0\u20135)", "group": "Lifestyle and verification", "kind": "number", "use": "context", "min": 0, "max": 5, "integer": true}, {"key": "accessibility", "label": "Access needs to verify", "group": "Lifestyle and verification", "kind": "select", "use": "context", "options": [["", "No answer"], ["none", "No particular requirement"], ["avoid_stairs", "Avoid stairs"], ["step_free", "Step-free access / elevator needed"]]}, {"key": "preferred_lease_months", "label": "Preferred lease length in months (verify availability)", "group": "Lifestyle and verification", "kind": "number", "use": "context", "min": 1, "max": 24, "integer": true}, {"key": "move_in_month", "label": "Preferred move-in month", "group": "Lifestyle and verification", "kind": "month", "use": "context"}, {"key": "other_preferences", "label": "Anything else that matters? (optional; avoid identifying details)", "group": "Lifestyle and verification", "kind": "text", "use": "context", "max_length": 500}], "reason_tags": ["cost", "walk", "bathroom", "roommates", "space", "furniture", "laundry", "parking", "pet_policy", "company", "price_certainty", "other"], "optional_blank": "null, never an observed human answer", "context_scope": "Lifestyle fields are verification prompts until matching property evidence exists."}, "survey_schema_sha256": "bd36638dd4b47d8a32f0ad59ec56065c28a75406befe4e07e22b4d5ad2140720"};
+/* Rich survey inputs and listing-supported personal features. No network I/O. */
+function richPreferenceBasis(s,a){
+ const f=utilityBasis(s,a),occ=Math.max(1,a.bedrooms),known=field=>!String(a.unknown_source_fields??'').split(';').includes(field);
+ const optional=key=>Number.isFinite(s[key])?s[key]:0;
+ f.weekly_walk=-a['walk_'+s.campus_target]/20*optional('walk_days')/5;
+ const second=a['estimated_walk_'+s.secondary_target];
+ f.secondary_walk=Number.isFinite(second)?-second/20*optional('secondary_walk_days')/5:0;
+ f.home_space_shortfall=Number.isFinite(a.square_feet)&&Number.isFinite(s.preferred_area_per_person)?-Math.max(s.preferred_area_per_person-a.square_feet/occ,0)/300*optional('home_days')/7:0;
+ f.bathroom_sharing_excess=Number.isFinite(s.max_people_per_bathroom)&&known('bathrooms')?-Math.max(occ/a.bathrooms-s.max_people_per_bathroom,0)*s.priority_privacy/5:0;
+ f.roommate_excess=Number.isFinite(s.max_roommates)?-Math.max(occ-1-s.max_roommates,0)*s.priority_roommates/5:0;
+ f.parking_priority=known('parking_available')?a.parking*s.has_car*optional('priority_parking')/5:0;
+ f.pet_priority=known('pets_allowed')?a.pets*s.has_pet*optional('priority_pets')/5:0;
+ f.from_price_penalty=['from','range'].includes(a.price_kind)?-optional('priority_price_certainty')/5:0;
+ f.unquoted_fee_penalty=Number.isFinite(a.quoted_recurring_fee_per_person_usd)?0:-optional('priority_price_certainty')/5;
+ f.furnishing_match=known('furnished')?a.furnished*(s.furnishing_preference==='furnished'?1:s.furnishing_preference==='unfurnished'?-1:0):0;
+ return f;
+}
+function validateSurveyAnswers(raw){
+ const allowed=new Set(DATA.survey_schema.fields.map(f=>f.key));
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>!allowed.has(k)))throw Error('Invalid survey answer fields.');
+ const answers={};
+ for(const f of DATA.survey_schema.fields){
+  let v=raw[f.key];if(v==null||v===''){answers[f.key]=null;continue;}
+  if(f.kind==='checkbox'){if(typeof v!=='boolean')throw Error(f.label+': choose a checkbox value.');}
+  else if(f.kind==='number'){if(typeof v!=='number'||!Number.isFinite(v)||v<f.min||v>f.max||(f.integer&&!Number.isInteger(v)))throw Error(f.label+': enter a value from '+f.min+' to '+f.max+'.');}
+  else if(f.kind==='select'){if(!f.options.some(o=>o[0]===v))throw Error(f.label+': choose an available option.');}
+  else if(f.kind==='month'){if(typeof v!=='string'||!/^20\d\d-(0[1-9]|1[0-2])$/.test(v))throw Error('Use a valid year-month value.');}
+  else if(typeof v!=='string'||v.length>(f.max_length||500))throw Error(f.label+': shorten the answer.');
+  answers[f.key]=v;
+ }
+ if(answers.hard_roommate_limit&&answers.max_roommates==null)throw Error('Enter a roommate limit before requiring it.');
+ if(answers.hard_area_minimum&&answers.preferred_area_per_person==null)throw Error('Enter a space minimum before requiring it.');
+ if(answers.secondary_target==null&&answers.secondary_walk_days!=null&&answers.secondary_walk_days!==0)throw Error('Choose a second destination for those walking days.');
+ return answers;
+}
+function readRichPreferences(p,r){
+ const raw={};
+ for(const f of DATA.survey_schema.fields){const el=document.getElementById('survey_'+f.key);raw[f.key]=f.kind==='checkbox'?el.checked:el.value===''?null:f.kind==='number'?Number(el.value):el.value;}
+ const answers=validateSurveyAnswers(raw);p={...p};r={...r};
+ for(const f of DATA.survey_schema.fields)if(f.use==='model')p[f.key]=answers[f.key];
+ p.has_car=Number(!!answers.has_car);p.has_pet=Number(!!answers.has_pet);
+ for(const key of ['max_walk_minutes','min_bathroom_ratio'])r[key]=answers[key];
+ for(const key of ['require_furnished','require_gym'])r[key]=!!answers[key];
+ if(answers.absolute_max_cost!=null)r.max_monthly_cost=r.max_monthly_cost!=null?Math.min(r.max_monthly_cost,answers.absolute_max_cost):answers.absolute_max_cost;
+ r.exact_bedrooms=answers.exact_bedrooms?p.desired_bedrooms:null;
+ r.max_shared_residents=answers.hard_roommate_limit?answers.max_roommates+1:null;
+ r.min_area_per_person=answers.hard_area_minimum?answers.preferred_area_per_person:null;
+ if(answers.secondary_target===p.campus_target)throw Error('Choose a different second destination, or leave it blank.');
+ return {profile:p,requirements:r,survey_answers:answers};
+}
+function readCurrentSurvey(){
+ const p={student_id:document.getElementById('participant').value.trim(),budget:Number(document.getElementById('budget').value),preferred_walk:Number(document.getElementById('walk').value),desired_bedrooms:Number(document.getElementById('bedrooms').value),campus_target:document.getElementById('destination').value,has_car:0,has_pet:0,desired_lease:12,priority_lease:0};
+ for(const key of Object.keys(labels))p['priority_'+key]=Number(document.getElementById('priority_'+key).value);
+ if(!/^[A-Za-z0-9_-]{1,64}$/.test(p.student_id))throw Error('Use an anonymous participant code of 1–64 letters, numbers, dashes or underscores.');
+ if(!Number.isInteger(p.desired_bedrooms)||p.desired_bedrooms<0||p.desired_bedrooms>4||!['engineering','main','south'].includes(p.campus_target)||Object.keys(labels).some(k=>!Number.isInteger(p['priority_'+k])||p['priority_'+k]<0||p['priority_'+k]>5))throw Error('Choose valid bedrooms, campus destination and importance ratings.');
+ const reserve=Number(document.getElementById('reserve').value);
+ if(!Number.isFinite(p.budget)||p.budget<300||p.budget>10000||!Number.isFinite(p.preferred_walk)||p.preferred_walk<1||p.preferred_walk>120||!Number.isFinite(reserve)||reserve<0)throw Error('Enter a budget from $300 to $10,000, a walk from 1 to 120 minutes, and a nonnegative reserve.');
+ const r={max_monthly_cost:document.getElementById('hard_budget').checked?p.budget:null,additional_monthly_allowance:reserve,living_arrangement:document.getElementById('arrangement').value,require_laundry:document.getElementById('laundry').checked,require_parking:document.getElementById('parking').checked,require_pets:document.getElementById('pets').checked};
+ return readRichPreferences(p,r);
+}
+function restoreSurvey(exported){
+ if(exported.survey_schema_sha256!==DATA.survey_schema_sha256)throw Error('This survey uses a different questionnaire version.');
+ const answers=validateSurveyAnswers(exported.survey_answers),p=exported.profile,r=exported.requirements;
+ if(!p||!r)throw Error('The profile and requirements are missing.');
+ const values={participant:p.student_id,budget:p.budget,reserve:r.additional_monthly_allowance,bedrooms:p.desired_bedrooms,destination:p.campus_target,walk:p.preferred_walk,arrangement:r.living_arrangement,hard_budget:r.max_monthly_cost!=null&&r.max_monthly_cost===p.budget,laundry:r.require_laundry,parking:r.require_parking,pets:r.require_pets};
+ for(const key of Object.keys(labels))values['priority_'+key]=p['priority_'+key];
+ for(const [key,v] of Object.entries(answers))values['survey_'+key]=v;
+ for(const [id,v] of Object.entries(values)){const el=document.getElementById(id);if(!el)continue;if(el.type==='checkbox')el.checked=!!v;else{el.value=v??'';if(el.type==='range'&&el.oninput)el.oninput();}}
+ readCurrentSurvey();
+}
+async function importSurveyFile(input){
+ const status=document.getElementById('setup_status');try{const file=input.files[0];if(!file)return;restoreSurvey(JSON.parse(await file.text()));status.textContent='Survey imported. Review your preferences, then start or resume.';}catch(e){status.textContent=e.message;}
+}
+function preferenceChecklist(answers){
+ return DATA.survey_schema.fields.filter(f=>f.use==='context'&&answers[f.key]!=null&&answers[f.key]!=='').map(f=>({label:f.label,answer:f.kind==='select'?f.options.find(o=>o[0]===answers[f.key])[1]:String(answers[f.key])}));
+}
+function responseDetails(){
+ const raw=document.getElementById('choice_confidence')?.value,confidence=raw===''||raw==null?null:Number(raw);
+ if(confidence!=null&&(!Number.isInteger(confidence)||confidence<1||confidence>5))throw Error('Choose confidence from 1 to 5.');
+ return {confidence,reason_tags:DATA.survey_schema.reason_tags.filter(k=>document.getElementById('reason_'+k)?.checked),notes:(document.getElementById('choice_notes')?.value||'').slice(0,500)};
+}
+function resetResponseDetails(){
+ const c=document.getElementById('choice_confidence'),n=document.getElementById('choice_notes');if(c)c.value='';if(n)n.value='';
+ for(const k of DATA.survey_schema.reason_tags){const el=document.getElementById('reason_'+k);if(el)el.checked=false;}
+}
+
+const labels={cost:'Cost',walk:'Walk',privacy:'Bathroom ratio',roommates:'Bedroom match',furnished:'Furnished',laundry:'Laundry',gym:'Gym',space:'Space'};
+for(const [key,label] of Object.entries(labels)){const el=document.createElement('label');el.textContent=label+' ';const input=document.createElement('input');input.id='priority_'+key;input.type='range';input.min=0;input.max=5;input.value=3;input.style.width='100px';const out=document.createElement('output');out.textContent='3';input.oninput=()=>out.textContent=input.value;el.append(input,out);document.getElementById('priorities').append(el);}
+try{const key='campusmatch-anonymous-participant-v2';let id=localStorage.getItem(key);if(!id){id='CM_'+(globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2)+Date.now().toString(36));localStorage.setItem(key,id);}document.getElementById('participant').value=id;}catch(e){document.getElementById('participant').value='CM_'+Math.random().toString(36).slice(2)+Date.now().toString(36);}
+function exportSurvey(){try{const collected=readCurrentSurvey();
+const payload={protocol:'campusmatch-preference-intake-v2',survey_schema_sha256:DATA.survey_schema_sha256,...collected,
+answered_at:new Date().toISOString(),annotation_scope:'Stated preferences, not apartment-choice labels.'};
+const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='campusmatch_preference_profile.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+document.getElementById('setup_status').textContent='Profile exported. Import this file in the local CampusMatch app to get recommendations.';
+}catch(e){document.getElementById('setup_status').textContent=e.message;}}
+
+const safe=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+async function getRecommendations(){
+ const status=document.getElementById('setup_status');
+ try{const input=readCurrentSurvey();status.textContent='Ranking eligible offers...';
+ const response=await fetch('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)}),data=await response.json();
+ if(!response.ok)throw Error(data.error||'Unable to rank offers.');
+ document.getElementById('results').hidden=false;
+ document.getElementById('offers').innerHTML=data.recommendations.length?data.recommendations.map((a,i)=>'<article><h3>#'+(i+1)+' - '+safe(a.address)+'</h3><p>'+safe(a.company)+'</p><p><strong>$'+Number(a.known_cost_plus_reserve).toFixed(2)+'</strong> / person / month including your reserve; unquoted charges may remain.</p><p>'+(a.bedrooms===0?'Studio':a.bedrooms+' bedrooms')+'; '+a.bathrooms+' bathrooms; approximate walk: '+safe(a['estimated_walk_'+input.profile.campus_target]??'Unknown')+' minutes.</p><a href="'+safe(a.source_url)+'" target="_blank" rel="noopener noreferrer">Original property-manager listing</a></article>').join(''):'No offers meet the source-verifiable requirements. Change a requirement explicitly to broaden the search.';
+ status.textContent='Ranked using the frozen validation-selected '+data.selected_model+' model.';
+ document.getElementById('results').scrollIntoView({behavior:'smooth'});
+ }catch(error){status.textContent=error.message;}
+}
+</script></html>
