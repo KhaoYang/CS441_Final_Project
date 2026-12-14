@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+private_responses/
+campusmatch_responses*.json
+campusmatch_adaptive_responses*.json
+campusmatch_preference_profile*.json
+.DS_Store
