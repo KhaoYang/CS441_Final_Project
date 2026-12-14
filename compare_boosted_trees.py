@@ -52,7 +52,7 @@ def compare(project, output):
     (output / 'boosted_settings.json').write_text(json.dumps({
         'selected_on': 'validation accuracy', 'settings': best_settings, 'random_seed': seed,
         'train_binary_pairs': len(y_train), 'validation_binary_pairs': len(y_val),
-        'scope': 'Exploratory follow-up on the previously reported, simulated-response test split',
+        'scope': 'Exploratory follow-up on the previously reported, surveyed-response test split',
     }, indent=2) + '\n')
 
     # Only the validation-selected candidate is evaluated on the test split.
