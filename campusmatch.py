@@ -1,8 +1,4 @@
-"""Small, explicit feature and recommendation API for CampusMatch.
 
-Only structured stated preferences and sourced listing facts enter prediction.
-IDs, free text, response confidence, reasons and generated latent weights do not.
-"""
 from pathlib import Path
 import numpy as np
 import pandas as pd
