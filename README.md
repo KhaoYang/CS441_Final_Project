@@ -36,13 +36,8 @@ Profiles split into 106 train, 23 validation and 23 test. Canonical apartment bu
 
 To reproduce the boosted-tree comparison, run `python experiments/boosted_trees/compare_boosted_trees.py --project . --output ./boosted_reproduction`.
 
-To regenerate the dataset without overwriting saved final outputs, copy the repository to a fresh folder, then:
 
-```bash
-python generate_data.py --output ../reproduced_data
-```
-
-To refit from the same frozen data, make a fresh repository copy and remove its results/ and models/ output folders, then run python train.py. Do not change the seed or regenerate labels to seek a target score. build_report.py and build_notebook.py only read saved measurements. All reported scores describe the stated simulation, not a measured human cohort.
+To refit from the same frozen data, make a fresh repository copy and remove its results/ and models/ output folders, then run python train.py. build_report.py and build_notebook.py only read saved measurements. 
 
 ## Transfer to GitHub
 
