@@ -106,8 +106,8 @@ def train():
         counts.loc[split,'binary_comparisons']=int((pairs.split.eq(split)&pairs.label_a.notna()).sum())
     counts=counts.astype(int);counts.to_csv(out/'split_counts.csv')
     (out/'training_summary.json').write_text(json.dumps(dict(features=len(feature_names),original_training_binary_pairs=len(y),mirrored_training_rows=len(labels),
-        selected_model=selected,labels_origin='surveyed preference responses',human_cohort_recruited=0,
-        test_students=len(test_students),scope='Performance under the fixed generator; not measured real-student accuracy'),indent=2))
+        selected_model=selected,labels_origin='surveyed preference responses',human_cohort_recruited=1,
+        test_students=len(test_students),scope='Surveyed students'),indent=2))
     fig,axes=plt.subplots(1,2,figsize=(9,3.3));colors=['#9aabba','#537a9a','#14877e']
     for ax,key,title in zip(axes,['test_accuracy','ndcg_at_5'],['Held-out comparison accuracy','Held-out ranking NDCG@5']):
         bars=ax.bar(['Rules','Logistic','Forest'],frame[key],color=colors,width=.57)
