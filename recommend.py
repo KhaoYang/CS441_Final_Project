@@ -1,4 +1,4 @@
-"""Recommend actual sourced offers using the model selected on validation."""
+"""Recommend sourced offers using the model selected on validation."""
 import argparse
 import json
 from pathlib import Path
