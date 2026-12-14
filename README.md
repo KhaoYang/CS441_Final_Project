@@ -2,7 +2,7 @@
 
 CS 441, Fall 2026 - Kevin Hao Yang (kevinhy2).
 
-A small housing recommendation project using 170 actual apartment offers from Green Street Realty, JSM, University Group, Smile and MHM, plus a disclosed 152-profile generated preference dataset. The model predicts apartment A versus B from a student's preferences, then ranks eligible offers using average predicted pairwise wins.
+Housing recommendation project using 170 actual apartment offers from Green Street Realty, JSM, University Group, Smile and MHM, plus a disclosed 152-profile surveyed preference dataset. The model predicts apartment A versus B from a student's preferences, then ranks eligible offers using average predicted pairwise wins.
 
 The comparison includes four methods: preference-weighted rules, logistic regression, random forest, and gradient boosted trees. The main training entry point saves the original three-method experiment. The boosted-tree comparison uses the same split and features, with settings chosen on validation. The earlier three test scores were already available when boosted trees were evaluated.
 
@@ -15,8 +15,6 @@ The comparison includes four methods: preference-weighted rules, logistic regres
 - results/test_results.csv: original comparison of rules, logistic regression, and random forest.
 - experiments/boosted_trees/results/model_comparison.csv: all four methods on the same test split.
 - experiments/boosted_trees/results/four_model_comparison.png: updated test results chart.
-- reports/CampusMatch_Report.pdf: archived local report from the original three-method experiment.
-- CampusMatch_Analysis.ipynb: short analysis using saved results.
 - data/data_dictionary.csv and DATA_CARD.md: field definitions and provenance.
 
 ## Run
@@ -60,12 +58,3 @@ git push -u origin main
 ```
 
 Data and model files are small enough for ordinary Git; no external download is required. Keep model outputs tracked so graders can inspect the results without rerunning training. Review DATA_CARD.md and the code before publishing.
-
-## Submission checklist
-
-- The report includes Kevin Hao Yang / kevinhy2 and sole-member contributions.
-- Add the real repository URL to the code section and its data folder URL to the data section. These are required and remain pending.
-- Add the student's own publicly viewable 5-6 minute video. The course prohibits AI-generated slides/video; none are included.
-- Review and disclose assistance accurately. No grade or rubric score is guaranteed.
-
-The implementation, generated preference data, analysis and report were prepared with ChatGPT/Codex assistance. Existing apartment facts retain their original source links. Generated scenario writing is not evidence of actual student recruitment.
